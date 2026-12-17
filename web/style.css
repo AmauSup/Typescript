@@ -1,0 +1,244 @@
+/* Front (dossier web) : l'apparence de la page. */
+
+:root {
+  --ink: #1c2430;
+  --muted: #5b6675;
+  --line: #d9dee5;
+  --accent: #0b5c8a;
+  --error: #a32222;
+  --like: #b81f48;
+  --success: #1d6b40;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f8fa;
+  color: var(--ink);
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+h1 {
+  margin: 0;
+  font:
+    700 2.2rem/1.1 Georgia,
+    serif;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.refresh {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+}
+.refresh:hover {
+  background: #084566;
+}
+.refresh:disabled {
+  background: var(--muted);
+  cursor: wait;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  padding: 14px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.results .error,
+p.error {
+  color: var(--error);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 16px 0 4px;
+}
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+select {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.empty {
+  padding: 48px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.total {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.articles[aria-busy="true"] {
+  opacity: 0.45;
+}
+.articles li {
+  border-bottom: 1px solid var(--line);
+}
+
+.title {
+  width: 100%;
+  padding: 16px 0 6px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font:
+    600 1.12rem/1.4 Georgia,
+    serif;
+}
+.title:hover {
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 14px;
+  font-size: 0.85rem;
+}
+.actions .theme {
+  min-width: 72px;
+  color: var(--muted);
+}
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: white;
+  font-weight: 600;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.actions svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.actions .count {
+  font-variant-numeric: tabular-nums;
+}
+
+.like:hover:enabled {
+  border-color: var(--like);
+  color: var(--like);
+}
+.actions .liked {
+  border-color: #f0bccb;
+  background: #fdeef2;
+  color: var(--like);
+}
+.liked:hover:enabled {
+  background: #fadde5;
+}
+.liked svg {
+  animation: pop 0.3s ease-out;
+}
+
+.share:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.actions .copied {
+  border-color: #b5d9c4;
+  background: #ecf7f0;
+  color: var(--success);
+}
+
+/* Le cœur grossit un instant quand on aime un article. */
+@keyframes pop {
+  50% {
+    transform: scale(1.4);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .liked svg {
+    animation: none;
+  }
+}
+
+.detail {
+  padding-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+.detail p {
+  margin: 0 0 12px;
+}
+.detail .meta {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.detail a {
+  color: var(--accent);
+  font-weight: 600;
+}

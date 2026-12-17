@@ -1,0 +1,12 @@
+// Configuration de TypeScript pour la page React (dossier web).
+// Elle reprend celle du projet (donc "strict") et ajoute ce qu'il faut pour un navigateur.
+// Notion du cours : détecter les erreurs avant d'exécuter.
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"]
+  },
+  "include": ["."]
+}

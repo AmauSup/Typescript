@@ -1,0 +1,8 @@
+{
+  "name": "LazyNews (mini)",
+  "entryPoints": ["src"],
+  "entryPointStrategy": "expand",
+  "exclude": ["src/demo/**", "src/main.ts"],
+  "highlightLanguages": ["typescript", "json", "bash", "powershell"],
+  "out": "docs"
+}

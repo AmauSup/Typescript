@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Flux RSS d'exemple (articles inventés), utilisé avec USE_LOCAL_FEED=true. -->
+<rss version="2.0">
+  <channel>
+    <title>Flux d'exemple LazyNews</title>
+    <link>https://example.com</link>
+    <description>Articles inventés pour la démo sans réseau</description>
+    <item>
+      <title>Une bibliothèque ouvre toute la nuit pour les étudiants</title>
+      <category>Société</category>
+      <link>https://example.com/articles/bibliotheque-nuit</link>
+      <description>L'ouverture nocturne est testée pendant la période des examens.</description>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 +0100</pubDate>
+    </item>
+    <item>
+      <title><![CDATA[Le train de nuit fait son retour dans l'Ouest]]></title>
+      <link>https://example.com/articles/train-de-nuit</link>
+      <description><![CDATA[Deux allers-retours par semaine sont prévus pour commencer.]]></description>
+      <pubDate>Wed, 16 Dec 2026 18:30:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Un village produit toute son électricité</title>
+      <category>Planète</category>
+      <category>Énergie</category>
+      <link>https://example.com/articles/village-electricite</link>
+      <description>Les habitants ont financé eux-mêmes les panneaux solaires.</description>
+      <pubDate>Tue, 15 Dec 2026 12:15:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Cet article est en double dans le flux</title>
+      <link>https://example.com/articles/train-de-nuit</link>
+      <description>Même url que le train de nuit : il ne doit pas être enregistré.</description>
+      <pubDate>Wed, 16 Dec 2026 19:00:00 +0100</pubDate>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,34 @@
+// Configuration de TypeScript pour tout le projet.
+{
+  "compilerOptions": {
+    // [COURS] Détecter avant d'exécuter : "strict" active toutes les vérifications importantes
+    // (valeurs null oubliées, paramètres sans type, etc.).
+    "strict": true,
+
+    // On ne génère pas de fichiers .js : tsc vérifie les types, et tsx lance le code.
+    "noEmit": true,
+
+    // Version de JavaScript visée (comprise par Node 20).
+    "target": "ES2022",
+    "lib": ["ES2022"],
+
+    // Permet d'écrire les imports simplement, sans extension de fichier.
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+
+    // Décorateurs (@IsString, @Expose...) pour class-validator et class-transformer.
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+
+    // Un champ de classe sans valeur n'existe pas, au lieu de valoir undefined.
+    // Important pour PATCH : un champ non envoyé ne doit pas effacer l'ancienne valeur.
+    "useDefineForClassFields": false,
+
+    // Types de Node (fetch, process, etc.).
+    "types": ["node"],
+
+    // On vérifie notre code, pas celui des librairies.
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
